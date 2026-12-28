@@ -1,0 +1,131 @@
+/* iPhone look. light-dark(a, b) uses a in light mode and b in dark mode,
+   so the colours follow the phone when it switches. */
+.stApp, .stDialog {
+  --text: light-dark(#000000, #ffffff);
+  --muted: light-dark(#6c6c70, #98989f);
+  --card: light-dark(#ffffff, #1c1c1e);
+  --line: light-dark(#c6c6c8, #38383a);
+  --fill: light-dark(#e3e3e8, #2c2c2e);
+  --thumb: light-dark(#ffffff, #636366);
+  --bar: light-dark(rgba(249,249,249,.86), rgba(29,29,31,.86));
+  --tint: light-dark(#007aff, #0a84ff);
+  --link: light-dark(#0068da, #409cff);
+  --green: light-dark(#1f7a34, #30d158);
+  /* Category colours, checked for colour-blind readers in the order they appear */
+  --c-orange: light-dark(#f47230, #e76624);
+  --c-blue: light-dark(#257de0, #338ced);
+  --c-pink: light-dark(#ee7fac, #e24d8b);
+  --c-leaf: light-dark(#008a17, #0aac23);
+  --c-violet: light-dark(#6a4ce2, #9887ef);
+  --c-aqua: light-dark(#00b894, #00a888);
+  --c-yellow: light-dark(#f2a600, #d28e05);
+  --c-red: light-dark(#ec4647, #eb6263);
+  --c-brown: light-dark(#9a6b4a, #b07d59);
+  --c-slate: light-dark(#5f7285, #7d90a3);
+  --c-gray: light-dark(#8e8e93, #7c7c80);
+}
+
+.block-container, [data-testid="stMainBlockContainer"] {
+  max-width: 480px; padding-left: 16px; padding-right: 16px;
+}
+header[data-testid="stHeader"] { background: transparent; }
+
+.ios-title { font-size: 34px; font-weight: 700; letter-spacing: -0.4px; line-height: 41px; margin: 0; padding: 0; }
+.ios-sub { color: var(--muted); font-size: 15px; line-height: 20px; margin: 2px 0 0; }
+.ios-head { color: var(--text); font-size: 20px; font-weight: 700; margin: 12px 4px -6px; padding: 0; line-height: 25px; }
+.ios-day { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin: 8px 16px 6px; }
+.ios-note { color: var(--muted); font-size: 13px; line-height: 18px; margin: -6px 16px 0; }
+
+/* Rounded groups of rows, like the Settings app */
+ul.ios-list.ios-list { background: var(--card); border-radius: 12px; overflow: hidden; margin: 0; padding: 0; list-style: none; }
+.ios-row { display: flex; align-items: center; gap: 12px; padding: 0 16px; margin: 0; min-height: 56px; }
+.ios-row .tile { flex: none; width: 32px; height: 32px; border-radius: 8px; color: #fff; display: grid; place-items: center;
+  font-family: "Material Symbols Rounded"; font-size: 20px; line-height: 1; font-weight: 400; overflow: hidden; font-feature-settings: "liga"; }
+.ios-row .body { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 12px;
+  padding: 9px 0; border-bottom: 0.5px solid var(--line); }
+.ios-row:last-child .body { border-bottom: 0; }
+.ios-row .words { flex: 1; min-width: 0; }
+.ios-row .name { font-size: 17px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ios-row .small { color: var(--muted); font-size: 13px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ios-row .amount { font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.ios-row .in { color: var(--green); }
+
+/* Top card */
+.st-key-hero, .st-key-week, .st-key-sheethero { background: var(--card); border-radius: 16px; padding: 16px; }
+.hero-label { color: var(--muted); font-size: 15px; font-weight: 500; }
+.hero-number { font-size: 44px; font-weight: 700; letter-spacing: -1px; line-height: 52px; font-variant-numeric: tabular-nums; }
+.hero-change { color: var(--muted); font-size: 15px; }
+
+/* Two small cards */
+.ios-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ios-pair > div { background: var(--card); border-radius: 12px; padding: 14px 16px; }
+.ios-pair .label { color: var(--muted); font-size: 13px; line-height: 18px; }
+.ios-pair .value { font-size: 24px; font-weight: 700; line-height: 32px; font-variant-numeric: tabular-nums; }
+
+/* Month switch */
+.st-key-month [role="radiogroup"], .st-key-month [data-baseweb="button-group"] {
+  background: var(--fill); border-radius: 9px; padding: 2px; gap: 0; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+.st-key-month button { flex: 1 0 auto; border: 0 !important; background: transparent !important; border-radius: 7px !important;
+  min-height: 32px; padding: 0 8px; margin: 0; color: var(--text) !important; }
+.st-key-month button[aria-checked="true"] { background: var(--thumb) !important; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+.st-key-month button p { font-size: 13px; font-weight: 500; }
+
+/* Tab bar, fixed to the bottom */
+.st-key-tab { position: fixed; z-index: 100; bottom: 0; left: 50%; transform: translateX(-50%); width: 100% !important; max-width: 480px;
+  background: var(--bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border-top: 0.5px solid var(--line); padding: 4px 8px calc(6px + env(safe-area-inset-bottom)); }
+.st-key-tab > *, .st-key-tab [role="radiogroup"], .st-key-tab [data-baseweb="button-group"] { width: 100%; flex-wrap: nowrap; gap: 0; }
+.st-key-tab button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0; margin: 0; border: 0 !important; border-radius: 10px !important;
+  background: transparent !important; color: var(--muted) !important; }
+.st-key-tab button[aria-checked="true"] { color: var(--link) !important; }
+.st-key-tab button p { overflow: visible; text-overflow: clip; font-size: 11px; font-weight: 500; line-height: 14px; text-align: center; }
+.st-key-tab button > div, .st-key-tab button > div > span { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; width: 100%; margin: 0; overflow: visible; }
+.st-key-tab button [data-testid="stIconMaterial"] { font-size: 26px; width: 26px; height: 26px; line-height: 26px; }
+
+@media (min-width: 640px) {
+  .st-key-tab { bottom: 16px; border: 0.5px solid var(--line); border-radius: 22px; padding: 4px 8px; }
+}
+
+/* Colour strip above the categories */
+.strip { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin: 16px 16px 8px; animation: grow .6s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+.strip i { display: block; min-width: 3px; }
+
+/* Rows that can be tapped: a see-through button covers each one */
+.st-key-categories { background: var(--card); border-radius: 16px; overflow: hidden; }
+[class*="st-key-taprow_"] { position: relative; transition: background .15s; }
+[class*="st-key-taprow_"]:hover { background: color-mix(in srgb, var(--fill) 45%, transparent); }
+[class*="st-key-taprow_"]:active { background: var(--fill); }
+[class*="st-key-taprow_"] ul.ios-list.ios-list { background: transparent; border-radius: 0; }
+.st-key-tappable > :not(:last-child) .ios-row.ios-row .body { border-bottom: 0.5px solid var(--line); }
+[class*="st-key-open_"] { position: absolute !important; inset: 0; width: 100% !important; height: 100%; z-index: 1; }
+[class*="st-key-open_"] * { height: 100%; }
+[class*="st-key-open_"] button { width: 100%; min-height: 0; background: transparent !important; border: 0 !important; color: transparent !important; box-shadow: none; cursor: pointer; }
+[class*="st-key-open_"] button:focus-visible { outline: 3px solid var(--tint); outline-offset: -3px; }
+.ios-row .arrow { font-family: "Material Symbols Rounded"; font-feature-settings: "liga"; font-size: 20px; line-height: 1; width: 16px; overflow: hidden;
+  color: var(--muted); opacity: .6; margin-left: -6px; }
+
+/* Buttons */
+.st-key-more button, .st-key-sample button { background: var(--card); border: 0; border-radius: 12px; min-height: 50px; color: var(--link); }
+.st-key-more button p, .st-key-sample button p { font-size: 17px; }
+
+/* Sheet: slides up from the bottom on a phone */
+.stDialog { background: rgba(0,0,0,.45) !important; color: var(--text); }
+.stDialog > div { background: transparent !important; box-shadow: none !important; }
+[role="dialog"] { background: light-dark(#f2f2f7, #151517) !important; border-radius: 22px !important; }
+[role="dialog"] h2:first-of-type { font-weight: 700; }
+@media (max-width: 639px) {
+  [role="dialog"] { position: fixed !important; left: 0; right: 0; bottom: 0; top: auto !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+    max-height: 90dvh; overflow-y: auto; border-radius: 22px 22px 0 0 !important; padding-top: 14px; animation: sheet .38s cubic-bezier(.2,.9,.25,1) both; }
+}
+
+@media (max-width: 639px) {
+  [role="dialog"]::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--line); }
+}
+
+/* Motion */
+.ios-list, .ios-pair, .st-key-hero, .st-key-week, .st-key-categories { animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes sheet { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

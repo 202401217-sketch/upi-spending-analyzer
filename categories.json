@@ -1,0 +1,12 @@
+{
+  "Food delivery": ["swiggy", "zomato", "eatclub"],
+  "Groceries": ["blinkit", "zepto", "instamart", "swiggy instamart", "bigbasket", "dmart", "kirana"],
+  "Eating out": ["canteen", "cafe", "tea", "chai", "restaurant", "dominos", "mcdonalds", "starbucks", "juice"],
+  "Travel": ["uber", "ola", "rapido", "irctc", "redbus", "metro", "petrol", "indigo"],
+  "Shopping": ["amazon", "flipkart", "myntra", "ajio", "decathlon", "croma"],
+  "Subscriptions": ["spotify", "netflix", "amazon prime", "youtube", "hotstar", "google play", "apple"],
+  "Bills and recharge": ["jio", "airtel", "vodafone", "electricity", "broadband"],
+  "Health and fitness": ["pharmacy", "apollo", "medplus", "gym", "cult fit"],
+  "Study": ["stationery", "xerox", "book store", "udemy", "coursera"],
+  "Cash": ["atm", "atw", "nwd"]
+}

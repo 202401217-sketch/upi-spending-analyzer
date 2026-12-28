@@ -1,0 +1,25 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', sans-serif"
+baseRadius = "12px"
+paddingTop = "1.5rem"
+paddingBottom = "8rem"
+
+[theme.light]
+primaryColor = "#007aff"
+backgroundColor = "#f2f2f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#000000"
+chartCategoricalColors = ["#007aff", "#c7c7cc"]
+
+[theme.dark]
+primaryColor = "#0a84ff"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1c1c1e"
+textColor = "#ffffff"
+chartCategoricalColors = ["#0a84ff", "#48484a"]

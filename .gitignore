@@ -1,0 +1,11 @@
+# Bank statements are private. Ignore every one except the made-up sample.
+*.csv
+*.xls
+*.xlsx
+*.pdf
+!data/sample_statement.csv
+
+__pycache__/
+.pytest_cache/
+.venv/
+.streamlit/secrets.toml
